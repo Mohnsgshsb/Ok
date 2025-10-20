@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🚀 قائمة واجهات API الخاصة بي</title>
+  <style>
+    body {
+      font-family: "Cairo", sans-serif;
+      background: #0e1117;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+    }
+    header {
+      text-align: center;
+      padding: 30px 10px;
+      background: #111827;
+      box-shadow: 0 2px 10px #00e5ff33;
+    }
+    header h1 {
+      color: #00e5ff;
+      font-size: 28px;
+      margin: 0;
+    }
+    header p {
+      color: #ccc;
+    }
+    .container {
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .category {
+      margin-bottom: 40px;
+    }
+    .category h2 {
+      color: #00e5ff;
+      border-bottom: 2px solid #00e5ff55;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+    .card {
+      background: #1a1f2b;
+      border-radius: 10px;
+      padding: 15px;
+      box-shadow: 0 0 10px #00e5ff33;
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .card h3 {
+      color: #00e5ff;
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    .card p {
+      color: #ccc;
+      font-size: 14px;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    .btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      text-decoration: none;
+      background: #00e5ff;
+      color: #000;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .btn:hover {
+      background: #00bcd4;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      border-top: 1px solid #00e5ff22;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🧠 واجهات الـ APIs الخاصة بـ Mohnsgshsb</h1>
+    <p>تم توليد هذه الصفحة تلقائيًا من مجلد <b>api/</b></p>
+  </header>
+
+  <div class="container" id="container"></div>
+
+  <footer>© 2025 Mohnsgshsb - All Rights Reserved</footer>
+
+  <script>
+    async function loadAPIs() {
+      const res = await fetch('apis.json?_=' + Date.now());
+      const apis = await res.json();
+
+      const grouped = {};
+      apis.forEach(api => {
+        if (!grouped[api.category]) grouped[api.category] = [];
+        grouped[api.category].push(api);
+      });
+
+      const container = document.getElementById('container');
+      container.innerHTML = '';
+
+      for (const category in grouped) {
+        const catDiv = document.createElement('div');
+        catDiv.className = 'category';
+        catDiv.innerHTML = `<h2>${category}</h2>`;
+
+        const cardsDiv = document.createElement('div');
+        cardsDiv.className = 'cards';
+
+        grouped[category].forEach(api => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <h3>${api.name}</h3>
+            <p>${api.description}</p>
+            <div class="btns">
+              <a href="${api.url}" class="btn" target="_blank">🔗 فتح الـ API</a>
+              <a href="https://raw.githubusercontent.com/Mohnsgshsb/apii/main/${api.file}" class="btn" target="_blank">💻 عرض الكود</a>
+            </div>
+          `;
+          cardsDiv.appendChild(card);
+        });
+
+        catDiv.appendChild(cardsDiv);
+        container.appendChild(catDiv);
+      }
+    }
+
+    loadAPIs();
+  </script>
+</body>
+</html>
